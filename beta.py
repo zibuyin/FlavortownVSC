@@ -20,7 +20,9 @@ print("*** BETA V0.01 ***")
 # GLOBAL VARIABLES
 TIMEOUT = 2  # seconds
 HEADLESS = False
-
+PROJECT_ID = 6537 #flavortown projectID
+message = "Testing devlog input"
+attachment = ""
 # Define the login URL and credentials
 
 
@@ -43,8 +45,14 @@ chrome_options.add_argument("--blink-settings=imagesEnabled=false")  # Disable i
 chrome_options.set_capability("pageLoadStrategy", "eager")
 chrome_options.add_argument("--user-data-dir=/Users/nathanyin/Library/Application Support/Microsoft Edge")
 chrome_options.add_argument("--profile-directory=Default")
-# Initialize WebDriver
+# Initialize WebDriverxw
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=chrome_options)
-driver.get("https://flavortown.hackclub.com")
+driver.get(f"https://flavortown.hackclub.com/projects/{PROJECT_ID}/devlogs/new")
+
+# Insert Devlog Text
+devlog_body_textarea = WebDriverWait(driver, TIMEOUT).until(
+    EC.presence_of_element_located((By.ID, "post_devlog_body"))
+)
+devlog_body_textarea.send_keys(message)
 time.sleep(200)
 driver.quit()
